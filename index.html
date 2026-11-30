@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Athena – pobierz</title>
+<meta name="description" content="Athena – prywatna aplikacja do nauki z AI. Pobierz dla Windows i macOS.">
+<link rel="icon" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE strona pobierania aplikacji: spokojna, dumna, konkretna
+   IDEA wejście do świątyni Ateny – marmurowa tablica z dwiema bramami (Windows, macOS)
+   PICTURE okno aplikacji narysowane w HTML: pasek boczny, fiszka, Panteon
+   COLOUR motywy apki: Nyx (czarny marmur + baby blue) i Hemera (biały marmur + złoto)
+   TYPE Cinzel + Manrope
+   LAYOUT laptop: tytuł i przyciski po lewej, okno apki po prawej; telefon: tytuł, przyciski, okno */
+:root{--fd:'Cinzel','Times New Roman',serif;--fb:'Manrope',system-ui,sans-serif}
+[data-athena=nyx]{color-scheme:dark;--bg:#0a0d13;--img:url(img/marble-dark.jpg);--ink:#e8f1f8;--soft:#9fb3c4;--line:rgba(137,207,240,.22);--panel:rgba(10,15,23,.74);--panel2:rgba(20,28,40,.85);--acc:#89cff0;--on:#04131d;--glow:0 0 0 1px rgba(137,207,240,.35),0 0 26px rgba(137,207,240,.35);--grad:linear-gradient(135deg,#6fc2ea,#dff4ff 50%,#89cff0)}
+[data-athena=hemera]{color-scheme:light;--bg:#f3efe6;--img:url(img/marble-light.jpg);--ink:#2a241d;--soft:#6f6455;--line:rgba(160,120,40,.28);--panel:rgba(255,253,248,.84);--panel2:rgba(255,255,255,.92);--acc:#a67a1e;--on:#fffaf0;--glow:0 0 0 1px rgba(184,137,43,.35),0 8px 24px rgba(184,137,43,.22);--grad:linear-gradient(135deg,#a37520,#f2d98e 50%,#b38425)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) var(--img) center/cover fixed;color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+header{display:flex;align-items:center;gap:14px;padding:22px 0;flex-wrap:wrap}
+.owl{width:44px;height:44px;color:var(--acc)}
+.brand{font:700 26px/1 var(--fd);letter-spacing:.28em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.by{font-size:13px;color:var(--soft)}
+.switch{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:30px;padding:3px;background:var(--panel)}
+.switch button{font:700 12px var(--fd);letter-spacing:.12em;border:0;background:none;color:var(--soft);padding:10px 16px;border-radius:30px;cursor:pointer;min-height:40px}
+.switch button[aria-pressed=true]{background:var(--grad);color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:24px 0 10px}
+h1{font:700 clamp(34px,5vw,54px)/1.06 var(--fd);margin:0;text-wrap:balance}
+.lead{font-size:17px;color:var(--soft);margin:14px 0 24px;max-width:52ch}
+.dl{display:grid;gap:12px;max-width:460px}
+.gate{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;transition:.18s;min-height:72px}
+.gate svg{width:30px;height:30px;flex:none;color:var(--acc)}
+.gate b{display:block;font-size:18px}
+.gate span{font-size:13px;color:var(--soft)}
+.gate:hover{box-shadow:var(--glow);transform:translateY(-1px)}
+.gate.main{background:var(--grad);border-color:transparent;color:var(--on)}
+.gate.main svg,.gate.main span{color:var(--on)}
+.gate.off{opacity:.55;pointer-events:none}
+.meta{font-size:13px;color:var(--soft);margin-top:12px}
+.meta a{white-space:nowrap}
+/* okno aplikacji */
+.win{border-radius:18px;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.app{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:330px}
+.side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--soft)}
+.side .lg{font:700 14px var(--fd);letter-spacing:.22em;color:var(--acc);margin:0 6px 10px}
+.side div{padding:6px 8px;border-radius:8px}
+.side .on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.gods{margin-top:auto;display:flex;gap:6px}
+.gods span{flex:1;text-align:center;font-size:10.5px;border:1px solid var(--line);border-radius:8px;padding:6px 2px}
+.gods .busy{box-shadow:var(--glow);color:var(--ink)}
+.stage{padding:20px;display:flex;flex-direction:column;gap:14px}
+.stage .eb{font:700 10.5px var(--fd);letter-spacing:.2em;color:var(--acc)}
+.stage h4{font:700 18px var(--fd);margin:0}
+.card{flex:1;border-radius:16px;border:1px solid var(--acc);box-shadow:var(--glow);background:var(--panel2);display:grid;place-items:center;text-align:center;padding:20px;font-weight:600;font-size:17px;min-height:150px}
+.card small{display:block;font-size:11px;letter-spacing:.14em;color:var(--acc);font-family:var(--fd);margin-bottom:8px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rate span{border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center;font-size:12px;font-weight:700;background:var(--panel2)}
+section{padding:clamp(36px,5vw,60px) 0 0}
+h2{font:700 clamp(24px,3vw,30px)/1.15 var(--fd);margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.panel h3{font:700 19px var(--fd);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.panel h3 svg{width:22px;height:22px;color:var(--acc)}
+.panel ol{margin:0;padding-left:20px}
+.panel li{margin:7px 0}
+.panel li span{color:var(--soft)}
+code{font:600 13px ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feats div{border-top:2px solid var(--acc);padding-top:12px}
+.feats b{display:block;font-size:17px;margin-bottom:4px}
+.feats span{color:var(--soft)}
+.feats-wrap{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+footer{margin-top:clamp(40px,6vw,64px);padding:26px 0 40px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;color:var(--soft);font-size:14px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.steps,.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+</style>
+</head>
+<body data-athena="nyx">
+<div class="wrap">
+  <header>
+    <svg class="owl" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-9 0-16 4-19 9l-5-5 1 12C6 26 6 32 6 36c0 13 11 22 26 22s26-9 26-22c0-4 0-10-3-14l1-12-5 5C48 10 41 6 32 6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="22" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="42" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="22" cy="30" r="3" fill="currentColor"/><circle cx="42" cy="30" r="3" fill="currentColor"/><path d="M28 40l4 5 4-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    <div><div class="brand">ATHENA</div><div class="by">RzabekDEV · @AcidFrogStudios</div></div>
+    <div class="switch" role="group" aria-label="Motyw"><button id="t-nyx" aria-pressed="true">NYX</button><button id="t-hemera" aria-pressed="false">HEMERA</button></div>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Ucz się pod opieką bogów</h1>
+      <p class="lead">Athena zamienia notatki, PDF-y i zdjęcia tablicy w przewodnik, fiszki, quizy i egzaminy. Do tego Bractwo, Polis i czat dla naszej ekipy. Do korzystania potrzebujesz kodu dostępu od Davida.</p>
+      <div class="dl">
+        <a class="gate" id="g-win" href="https://github.com/imxeed-sketch/athena-releases/releases/latest">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.4v7H3zM11.5 4.3 21 3v8.4h-9.5zM3 12.6h7.5v7L3 18.5zM11.5 12.6H21V21l-9.5-1.3z"/></svg>
+          <div><b>Pobierz dla Windows</b><span id="s-win">Windows 10 i 11 · instalator .exe</span></div></a>
+        <a class="gate" id="g-mac" href="https://github.com/imxeed-sketch/athena-releases/releases/latest">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>
+          <div><b>Pobierz dla macOS</b><span id="s-mac">Apple Silicon i Intel · obraz .dmg</span></div></a>
+      </div>
+      <p class="meta" id="meta">Sprawdzam najnowszą wersję… · <a href="https://github.com/imxeed-sketch/athena-releases/releases">wszystkie wersje</a></p>
+    </div>
+    <div class="win" aria-label="Podgląd aplikacji Athena">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <div class="app">
+        <div class="side"><div class="lg">ATHENA</div><div>Panel</div><div>Nowy zestaw</div><div class="on">Fiszki</div><div>Bractwo</div><div>Polis</div><div>Symposion</div>
+          <div class="gods"><span>Zeus</span><span class="busy">Neptun</span><span>Hades</span></div></div>
+        <div class="stage"><div class="eb">EKONOMIA</div><h4>Mikroekonomia – elastyczność</h4>
+          <div class="card"><div><small>PYTANIE</small>Kiedy popyt nazywamy elastycznym?</div></div>
+          <div class="rate"><span>Znowu</span><span>Trudne</span><span>Dobrze</span><span>Łatwe</span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Instalacja</h2>
+    <div class="steps">
+      <div class="panel"><h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5.5 10.5 4.4v7H3zM11.5 4.3 21 3v8.4h-9.5zM3 12.6h7.5v7L3 18.5zM11.5 12.6H21V21l-9.5-1.3z"/></svg>Windows</h3>
+        <ol><li>Pobierz i uruchom <code>Athena-Setup</code>. <span>Instaluje się jednym kliknięciem, bez uprawnień administratora.</span></li>
+          <li>Gdy wyskoczy „System Windows ochronił komputer”, kliknij <b>Więcej informacji → Uruchom mimo to</b>. <span>Apka nie ma płatnego podpisu cyfrowego.</span></li>
+          <li>Wpisz swój kod dostępu. <span>Kolejne wersje instalują się same.</span></li></ol></div>
+      <div class="panel"><h3><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.2-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.2-1.2 3-2.4.9-1.4 1.3-2.7 1.3-2.8-.1 0-2.6-1-2.6-3.9zM14 5.5c.7-.8 1.1-1.9 1-3-1 0-2.1.6-2.8 1.4-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.5 2.8-1.3z"/></svg>macOS</h3>
+        <ol><li>Otwórz pobrany <code>.dmg</code> i przeciągnij Athenę do <b>Aplikacji</b>.</li>
+          <li>Przy pierwszym uruchomieniu wejdź w <b>Ustawienia systemowe → Prywatność i ochrona</b> i kliknij <b>Otwórz mimo to</b>.</li>
+          <li>Jeśli macOS napisze, że apka jest uszkodzona, wpisz w Terminalu <code>xattr -cr /Applications/Athena.app</code>.</li>
+          <li>Wpisz kod dostępu. <span>O nowej wersji apka powie sama, a instalujesz ją ręcznie.</span></li></ol></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Co dostajesz</h2>
+    <div class="feats-wrap"><div class="feats">
+      <div><b>Zeus, Neptun i Hades</b><span>Trzech agentów AI: przewodnik, fiszki, pytania, egzaminy i tutor w czacie.</span></div>
+      <div><b>Bractwo i Polis</b><span>Znajomi, wspólne zestawy, grupy z rolami i zadania z tabelą wyników.</span></div>
+      <div><b>Symposion</b><span>Czat na żywo, w którym można wysyłać całe zestawy.</span></div>
+    </div></div>
+  </section>
+
+  <footer><span>Athena © 2026 RzabekDEV · AcidFrog Studios. Wszelkie prawa zastrzeżone.</span><span>Dostęp tylko z kodem od autora.</span></footer>
+</div>
+<script>
+{
+  const REPO = 'imxeed-sketch/athena-releases';
+  const body = document.body, bN = document.getElementById('t-nyx'), bH = document.getElementById('t-hemera');
+  const apply = t => { body.dataset.athena = t; bN.setAttribute('aria-pressed', t === 'nyx'); bH.setAttribute('aria-pressed', t === 'hemera'); };
+  let saved = null; try { saved = localStorage.getItem('athena-theme'); } catch (e) {}
+  apply(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'hemera' : 'nyx'));
+  const pick = t => { apply(t); try { localStorage.setItem('athena-theme', t); } catch (e) {} };
+  bN.addEventListener('click', () => pick('nyx')); bH.addEventListener('click', () => pick('hemera'));
+
+  // wyróżnij przycisk systemu odwiedzającego
+  const ua = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
+  const isMac = /mac/i.test(ua), gWin = document.getElementById('g-win'), gMac = document.getElementById('g-mac');
+  (isMac ? gMac : gWin).classList.add('main');
+  if (isMac) gMac.parentNode.insertBefore(gMac, gWin);
+
+  // linki do plików z najnowszego wydania
+  const mb = n => (n / 1048576).toFixed(0) + ' MB';
+  fetch(`https://api.github.com/repos/${REPO}/releases/latest`, { headers: { accept: 'application/vnd.github+json' } })
+    .then(r => r.ok ? r.json() : Promise.reject(new Error('HTTP ' + r.status)))
+    .then(rel => {
+      const assets = rel.assets || [];
+      const exe = assets.find(a => /\.exe$/i.test(a.name) && !/uninstall/i.test(a.name));
+      const dmg = assets.find(a => /\.dmg$/i.test(a.name));
+      const v = String(rel.tag_name || '').replace(/^v/, '');
+      if (exe) { gWin.href = exe.browser_download_url; document.getElementById('s-win').textContent = `Wersja ${v} · ${mb(exe.size)} · Windows 10 i 11`; }
+      if (dmg) { gMac.href = dmg.browser_download_url; document.getElementById('s-mac').textContent = `Wersja ${v} · ${mb(dmg.size)} · Apple Silicon i Intel`; }
+      else { gMac.classList.add('off'); gMac.classList.remove('main'); gWin.classList.add('main'); document.getElementById('s-mac').textContent = 'Wersja na Maca wkrótce'; }
+      const d = rel.published_at ? new Date(rel.published_at).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' }) : '';
+      const meta = document.getElementById('meta');
+      meta.textContent = `Najnowsza wersja ${v}${d ? ' z ' + d : ''} · `;
+      const a = document.createElement('a'); a.href = `https://github.com/${REPO}/releases`; a.textContent = 'wszystkie wersje'; meta.appendChild(a);
+    })
+    .catch(() => { document.getElementById('meta').firstChild.textContent = 'Nie udało się sprawdzić wersji – przyciski prowadzą do strony wydań · '; });
+}
+</script>
+</body>
+</html>
