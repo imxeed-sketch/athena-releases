@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Athena – wideo instruktaż instalacji</title>
+<link rel="icon" href="img/favicon.png">
+<style>
+/* VOICE strona pobierania aplikacji: spokojna, dumna, konkretna
+   IDEA wejście do świątyni Ateny – marmurowa tablica z dwiema bramami (Windows, macOS)
+   PICTURE okno aplikacji narysowane w HTML: pasek boczny, fiszka, Panteon
+   COLOUR motywy apki: Nyx (czarny marmur + baby blue) i Hemera (biały marmur + złoto)
+   TYPE Cinzel + Manrope
+   LAYOUT laptop: tytuł i przyciski po lewej, okno apki po prawej; telefon: tytuł, przyciski, okno */
+:root{--fd:'Cinzel','Times New Roman',serif;--fb:'Manrope',system-ui,sans-serif}
+[data-athena=nyx]{color-scheme:dark;--bg:#0a0d13;--img:url(img/marble-dark.jpg);--ink:#e8f1f8;--soft:#9fb3c4;--line:rgba(137,207,240,.22);--panel:rgba(10,15,23,.74);--panel2:rgba(20,28,40,.85);--acc:#89cff0;--on:#04131d;--glow:0 0 0 1px rgba(137,207,240,.35),0 0 26px rgba(137,207,240,.35);--grad:linear-gradient(135deg,#6fc2ea,#dff4ff 50%,#89cff0)}
+[data-athena=hemera]{color-scheme:light;--bg:#f3efe6;--img:url(img/marble-light.jpg);--ink:#2a241d;--soft:#6f6455;--line:rgba(160,120,40,.28);--panel:rgba(255,253,248,.84);--panel2:rgba(255,255,255,.92);--acc:#a67a1e;--on:#fffaf0;--glow:0 0 0 1px rgba(184,137,43,.35),0 8px 24px rgba(184,137,43,.22);--grad:linear-gradient(135deg,#a37520,#f2d98e 50%,#b38425)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg) var(--img) center/cover fixed;color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+header{display:flex;align-items:center;gap:14px;padding:22px 0;flex-wrap:wrap}
+.owl{width:44px;height:44px;color:var(--acc)}
+.brand{font:700 26px/1 var(--fd);letter-spacing:.28em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.by{font-size:13px;color:var(--soft)}
+.switch{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:30px;padding:3px;background:var(--panel)}
+.switch button{font:700 12px var(--fd);letter-spacing:.12em;border:0;background:none;color:var(--soft);padding:10px 16px;border-radius:30px;cursor:pointer;min-height:40px}
+.switch button[aria-pressed=true]{background:var(--grad);color:var(--on)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center;padding:24px 0 10px}
+h1{font:700 clamp(34px,5vw,54px)/1.06 var(--fd);margin:0;text-wrap:balance}
+.lead{font-size:17px;color:var(--soft);margin:14px 0 24px;max-width:52ch}
+.dl{display:grid;gap:12px;max-width:460px}
+.gate{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:18px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;transition:.18s;min-height:72px}
+.gate svg{width:30px;height:30px;flex:none;color:var(--acc)}
+.gate b{display:block;font-size:18px}
+.gate span{font-size:13px;color:var(--soft)}
+.gate:hover{box-shadow:var(--glow);transform:translateY(-1px)}
+.gate.main{background:var(--grad);border-color:transparent;color:var(--on)}
+.gate.main svg,.gate.main span{color:var(--on)}
+.gate.off{opacity:.55;pointer-events:none}
+.meta{font-size:13px;color:var(--soft);margin-top:12px}
+.meta a{white-space:nowrap}
+/* okno aplikacji */
+.win{border-radius:18px;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.bar i{width:11px;height:11px;border-radius:50%;background:var(--line)}
+.app{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:330px}
+.side{border-right:1px solid var(--line);padding:14px 10px;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--soft)}
+.side .lg{font:700 14px var(--fd);letter-spacing:.22em;color:var(--acc);margin:0 6px 10px}
+.side div{padding:6px 8px;border-radius:8px}
+.side .on{background:color-mix(in srgb,var(--acc) 14%,transparent);color:var(--acc)}
+.gods{margin-top:auto;display:flex;gap:6px}
+.gods span{flex:1;text-align:center;font-size:10.5px;border:1px solid var(--line);border-radius:8px;padding:6px 2px}
+.gods .busy{box-shadow:var(--glow);color:var(--ink)}
+.stage{padding:20px;display:flex;flex-direction:column;gap:14px}
+.stage .eb{font:700 10.5px var(--fd);letter-spacing:.2em;color:var(--acc)}
+.stage h4{font:700 18px var(--fd);margin:0}
+.card{flex:1;border-radius:16px;border:1px solid var(--acc);box-shadow:var(--glow);background:var(--panel2);display:grid;place-items:center;text-align:center;padding:20px;font-weight:600;font-size:17px;min-height:150px}
+.card small{display:block;font-size:11px;letter-spacing:.14em;color:var(--acc);font-family:var(--fd);margin-bottom:8px}
+.rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.rate span{border:1px solid var(--line);border-radius:10px;padding:7px 4px;text-align:center;font-size:12px;font-weight:700;background:var(--panel2)}
+section{padding:clamp(36px,5vw,60px) 0 0}
+h2{font:700 clamp(24px,3vw,30px)/1.15 var(--fd);margin:0 0 16px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px 24px}
+.panel h3{font:700 19px var(--fd);margin:0 0 10px;display:flex;align-items:center;gap:10px}
+.panel h3 svg{width:22px;height:22px;color:var(--acc)}
+.panel ol{margin:0;padding-left:20px}
+.panel li{margin:7px 0}
+.panel li span{color:var(--soft)}
+code{font:600 13px ui-monospace,Consolas,monospace;background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:6px;padding:1px 6px;overflow-wrap:anywhere}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.feats div{border-top:2px solid var(--acc);padding-top:12px}
+.feats b{display:block;font-size:17px;margin-bottom:4px}
+.feats span{color:var(--soft)}
+.feats-wrap{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px}
+footer{margin-top:clamp(40px,6vw,64px);padding:26px 0 40px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between;color:var(--soft);font-size:14px}
+.vid{max-width:460px;margin-top:14px;padding:12px 16px;border-radius:18px;border:1px dashed var(--line);background:var(--panel);display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vid-h{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;flex:1;min-width:200px}
+.vid-h svg{width:26px;height:26px;color:var(--acc);flex:none}
+.vid-b{display:flex;gap:8px}
+.vid-b a{font:700 12px var(--fd);letter-spacing:.1em;text-decoration:none;padding:10px 16px;border-radius:30px;border:1px solid var(--acc);color:var(--acc);transition:.18s;min-height:40px;display:inline-flex;align-items:center}
+.vid-b a:hover{background:var(--grad);color:var(--on);border-color:transparent;box-shadow:var(--glow)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.steps,.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.app{grid-template-columns:minmax(0,1fr)}.side{display:none}}
+
+.back{display:inline-flex;align-items:center;gap:8px;margin:6px 0 18px;padding:10px 18px;border-radius:30px;border:1px solid var(--line);background:var(--panel);color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;transition:.18s}
+.back:hover{box-shadow:var(--glow)}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:30px;padding:4px;background:var(--panel);margin:6px 0 18px}
+.tabs a{font:700 13px var(--fd);letter-spacing:.12em;text-decoration:none;color:var(--soft);padding:10px 22px;border-radius:30px;min-height:40px;display:inline-flex;align-items:center}
+.tabs a.on{background:var(--grad);color:var(--on)}
+.player{border-radius:20px;border:1px solid var(--line);background:var(--panel);box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:hidden}
+.player video{display:block;width:100%;max-height:72vh;background:#000}
+.player .miss{display:none;padding:60px 24px;text-align:center;color:var(--soft)}
+.player.err video{display:none}.player.err .miss{display:block}
+.note{color:var(--soft);font-size:14px;margin-top:14px}
+</style>
+</head>
+<body data-athena="nyx">
+<div class="wrap">
+  <header>
+    <svg class="owl" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c-9 0-16 4-19 9l-5-5 1 12C6 26 6 32 6 36c0 13 11 22 26 22s26-9 26-22c0-4 0-10-3-14l1-12-5 5C48 10 41 6 32 6z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><circle cx="22" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="42" cy="30" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="22" cy="30" r="3" fill="currentColor"/><circle cx="42" cy="30" r="3" fill="currentColor"/><path d="M28 40l4 5 4-5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></svg>
+    <div><div class="brand">ATHENA</div><div class="by">RzabekDEV · @AcidFrogStudios</div></div>
+    <div class="switch" role="group" aria-label="Motyw"><button id="t-nyx" aria-pressed="true">NYX</button><button id="t-hemera" aria-pressed="false">HEMERA</button></div>
+  </header>
+
+  
+  <section style="padding-top:8px">
+    <a class="back" href="index.html">← Wróć do strony pobierania</a>
+    <h1 style="font-size:clamp(28px,4vw,42px)">Wideo instruktaż instalacji Atheny</h1>
+    <p class="lead">Wybierz swój system i obejrzyj krok po kroku: pobranie, instalację i pierwsze logowanie.</p>
+    <div class="tabs" role="tablist"><a href="#windows" id="tb-win">WINDOWS</a><a href="#macos" id="tb-mac">MACOS</a></div>
+    <div class="player" id="player">
+      <video id="vid" controls preload="metadata" playsinline></video>
+      <div class="miss">Ten film jeszcze nie został wgrany – zajrzyj później albo napisz do Dawida.</div>
+    </div>
+    <p class="note" id="note"></p>
+  </section>
+  <footer><span>Athena © 2026 RzabekDEV · AcidFrog Studios. Wszelkie prawa zastrzeżone.</span><a href="index.html">Strona główna</a></footer>
+</div>
+<script>
+{
+  const body = document.body, bN = document.getElementById('t-nyx'), bH = document.getElementById('t-hemera');
+  const apply = t => { body.dataset.athena = t; bN.setAttribute('aria-pressed', t === 'nyx'); bH.setAttribute('aria-pressed', t === 'hemera'); };
+  let saved = null; try { saved = localStorage.getItem('athena-theme'); } catch (e) {}
+  apply(saved || (matchMedia('(prefers-color-scheme: light)').matches ? 'hemera' : 'nyx'));
+  const pick = t => { apply(t); try { localStorage.setItem('athena-theme', t); } catch (e) {} };
+  bN.addEventListener('click', () => pick('nyx')); bH.addEventListener('click', () => pick('hemera'));
+
+  const VIDEOS = { windows: { src: 'athwin.mp4', tab: 'tb-win', note: 'Wersja dla Windows 10 i 11.' }, macos: { src: 'athmacos.mp4', tab: 'tb-mac', note: 'Wersja dla Maców z Apple Silicon i Intelem.' } };
+  const player = document.getElementById('player'), vid = document.getElementById('vid');
+  vid.addEventListener('error', () => player.classList.add('err'));
+  const show = () => {
+    const key = location.hash.replace('#', '') === 'macos' ? 'macos' : 'windows', v = VIDEOS[key];
+    for (const k in VIDEOS) document.getElementById(VIDEOS[k].tab).classList.toggle('on', k === key);
+    player.classList.remove('err'); vid.src = v.src; vid.load();
+    document.getElementById('note').textContent = v.note;
+  };
+  addEventListener('hashchange', show); show();
+}
+</script>
+</body>
+</html>
